@@ -183,35 +183,259 @@ assert_equal "Civic Holiday", (Holidays.on(Date.civil(2015, 8, 3), [:ca_on], [:i
 
     assert_equal "New Brunswick Day", (Holidays.on(Date.civil(2015, 8, 3), [:ca_nb])[0] || {})[:name]
 
-    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2010, 11, 11), [:ca_ab, :ca_sk, :ca_bc, :ca_pe, :ca_nl, :ca_nt, :ca_nu, :ca_nb, :ca_yt], [:observed])[0] || {})[:name]
-assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 12), [:ca_ab, :ca_sk, :ca_bc, :ca_pe, :ca_nl, :ca_nt, :ca_nu, :ca_nb, :ca_yt], [:observed])[0] || {})[:name]
-assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 13), [:ca_ab, :ca_sk, :ca_bc, :ca_pe, :ca_nl, :ca_nt, :ca_nu, :ca_nb, :ca_yt], [:observed])[0] || {})[:name]
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 12), [:ca_nt], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 13), [:ca_nt], [:observed])[0] || {})[:name]
+
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 12), [:ca_nu], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 13), [:ca_nu], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2012, 11, 11), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2017, 11, 11), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 12), [:ca_nl], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 11), [:ca_nl], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2012, 11, 11), [:ca_nl], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2017, 11, 13), [:ca_nl], [:observed])[0] || {})[:name]
+
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 12), [:ca_nb], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 11), [:ca_nb], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2012, 11, 11), [:ca_nb], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2017, 11, 13), [:ca_nb], [:observed])[0] || {})[:name]
+
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 12), [:ca_sk], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 11), [:ca_sk], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2012, 11, 11), [:ca_sk], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2017, 11, 13), [:ca_sk], [:observed])[0] || {})[:name]
+
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 11), [:ca_ab], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 11), [:ca_ab], [:observed])[0] || {})[:name]
+
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 11), [:ca_bc], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 11), [:ca_bc], [:observed])[0] || {})[:name]
+
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 11), [:ca_pe], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 11), [:ca_pe], [:observed])[0] || {})[:name]
+
+    assert_equal "Remembrance Day", (Holidays.on(Date.civil(2012, 11, 11), [:ca_yt], [:observed])[0] || {})[:name]
+assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 11), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2012, 11, 12), [:ca_ab, :ca_bc, :ca_pe, :ca_yt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2017, 11, 13), [:ca_ab, :ca_bc, :ca_pe, :ca_yt], [:observed])[0] || {})[:name]
 
     assert_equal "Remembrance Day", (Holidays.on(Date.civil(2016, 11, 11), [:ca_ab, :ca_sk, :ca_bc, :ca_pe, :ca_nl, :ca_nt, :ca_nu, :ca_nb, :ca_yt])[0] || {})[:name]
 
-    assert_equal "New Year's Day", (Holidays.on(Date.civil(2011, 1, 3), [:ca], [:observed])[0] || {})[:name]
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2011, 1, 1), [:ca], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2012, 1, 2), [:ca], [:observed])[0] || {})[:name]
 
-    assert_equal "New Year's Day", (Holidays.on(Date.civil(2012, 1, 2), [:ca], [:observed])[0] || {})[:name]
-
-    assert_equal "New Year's Day", (Holidays.on(Date.civil(2016, 1, 1), [:ca], [:observed])[0] || {})[:name]
-
-    assert_equal "Canada Day", (Holidays.on(Date.civil(2011, 7, 1), [:ca], [:observed])[0] || {})[:name]
+    assert_nil (Holidays.on(Date.civil(2011, 1, 3), [:ca], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2012, 1, 1), [:ca], [:observed])[0] || {})[:name]
 
     assert_equal "Canada Day", (Holidays.on(Date.civil(2012, 7, 2), [:ca], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca], [:observed])[0] || {})[:name]
 
-    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 3), [:ca], [:observed])[0] || {})[:name]
+    assert_nil (Holidays.on(Date.civil(2012, 7, 1), [:ca], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2017, 7, 3), [:ca], [:observed])[0] || {})[:name]
 
-    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2021, 9, 30), [:ca_bc, :ca_nt, :ca_pe, :ca_yt])[0] || {})[:name]
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_mb], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_mb], [:observed])[0] || {})[:name]
 
-    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2021, 9, 30), [:ca_ab, :ca_mb, :ca_nu], [:informal])[0] || {})[:name]
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_nb], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_nb], [:observed])[0] || {})[:name]
 
-    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 10, 2), [:ca_bc, :ca_nt, :ca_pe, :ca_yt], [:observed])[0] || {})[:name]
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_nl], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_nl], [:observed])[0] || {})[:name]
 
-    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 10, 2), [:ca_ab, :ca_mb, :ca_nu], [:informal, :observed])[0] || {})[:name]
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_ns], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_ns], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_on], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_sk], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_sk], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_yt], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2022, 1, 3), [:ca_mb, :ca_nb, :ca_nl, :ca_ns, :ca_on, :ca_sk, :ca_yt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2023, 1, 1), [:ca_mb, :ca_nb, :ca_nl, :ca_ns, :ca_on, :ca_sk, :ca_yt], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 3), [:ca_nt], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_nt], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 3), [:ca_nu], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 2), [:ca_nu], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2022, 1, 1), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2023, 1, 1), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_ab], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 1), [:ca_ab], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_bc], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 1), [:ca_bc], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_pe], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 1), [:ca_pe], [:observed])[0] || {})[:name]
+
+    assert_equal "New Year's Day", (Holidays.on(Date.civil(2022, 1, 1), [:ca_qc], [:observed])[0] || {})[:name]
+assert_equal "New Year's Day", (Holidays.on(Date.civil(2023, 1, 1), [:ca_qc], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2022, 1, 3), [:ca_ab, :ca_bc, :ca_pe], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2023, 1, 2), [:ca_ab, :ca_bc, :ca_pe], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2022, 1, 3), [:ca_qc], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 3), [:ca_nt], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_nt], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 3), [:ca_nu], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_nu], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2017, 7, 1), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2018, 7, 1), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_ab], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_ab], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_bc], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_bc], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_mb], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_mb], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_nb], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_nb], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_nl], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_nl], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_ns], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_ns], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_on], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_pe], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_pe], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_qc], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_qc], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_sk], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_sk], [:observed])[0] || {})[:name]
+
+    assert_equal "Canada Day", (Holidays.on(Date.civil(2017, 7, 1), [:ca_yt], [:observed])[0] || {})[:name]
+assert_equal "Canada Day", (Holidays.on(Date.civil(2018, 7, 2), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2017, 7, 3), [:ca_ab, :ca_bc, :ca_mb, :ca_nb, :ca_nl, :ca_ns, :ca_on, :ca_pe, :ca_qc, :ca_sk, :ca_yt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2018, 7, 1), [:ca_ab, :ca_bc, :ca_mb, :ca_nb, :ca_nl, :ca_ns, :ca_on, :ca_pe, :ca_qc, :ca_sk, :ca_yt], [:observed])[0] || {})[:name]
+
+    assert_equal "Fête Nationale", (Holidays.on(Date.civil(2023, 6, 24), [:ca_qc], [:observed])[0] || {})[:name]
+assert_equal "Fête Nationale", (Holidays.on(Date.civil(2029, 6, 25), [:ca_qc], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2023, 6, 26), [:ca_qc], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2029, 6, 24), [:ca_qc], [:observed])[0] || {})[:name]
+
+    assert_equal "Fête Nationale", (Holidays.on(Date.civil(2029, 6, 24), [:ca_qc])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2021, 9, 30), [:ca_ab], [:informal])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2021, 9, 30), [:ca_mb], [:informal])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2021, 9, 30), [:ca_nu], [:informal])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 9, 30), [:ca_bc], [:informal])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2022, 9, 30), [:ca_bc], [:informal])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 9, 30), [:ca_pe], [:informal])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2021, 9, 30), [:ca_nt], [:informal])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 9, 30), [:ca_nt])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 9, 30), [:ca_yt], [:informal])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2022, 9, 30), [:ca_yt], [:informal])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2022, 9, 30), [:ca_nt])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_nt])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2022, 9, 30), [:ca_pe])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_pe])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 9, 30), [:ca_bc])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_bc])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 9, 30), [:ca_yt])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_yt])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 9, 30), [:ca_nu])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2022, 9, 30), [:ca_nu])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_nu])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2028, 10, 2), [:ca_nu], [:observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 10, 2), [:ca_nt], [:observed])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2029, 10, 1), [:ca_nt], [:observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 10, 2), [:ca_nu], [:observed])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2029, 10, 1), [:ca_nu], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2023, 9, 30), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2029, 9, 30), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 9, 30), [:ca_yt], [:observed])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2029, 10, 1), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2023, 10, 2), [:ca_yt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2029, 9, 30), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 10, 2), [:ca_nu], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2023, 10, 2), [:ca_mb], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2028, 9, 30), [:ca_bc], [:observed])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2029, 9, 30), [:ca_bc], [:observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2028, 9, 30), [:ca_pe], [:observed])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2029, 9, 30), [:ca_pe], [:observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2028, 9, 30), [:ca_ab], [:informal, :observed])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2029, 9, 30), [:ca_ab], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2029, 10, 1), [:ca_ab, :ca_bc, :ca_pe], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 9, 30), [:ca_bc], [:observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 9, 30), [:ca_pe], [:observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2023, 9, 30), [:ca_ab], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2023, 10, 2), [:ca_ab, :ca_bc, :ca_pe], [:informal, :observed])[0] || {})[:name]
 
     assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_bc, :ca_nt, :ca_pe, :ca_yt], [:observed])[0] || {})[:name]
 
-    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_ab, :ca_mb, :ca_nu], [:informal, :observed])[0] || {})[:name]
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_ab], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_nu], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2022, 9, 30), [:ca_mb], [:informal])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2022, 9, 30), [:ca_mb])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2023, 9, 30), [:ca_mb])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2024, 9, 30), [:ca_mb])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2026, 9, 30), [:ca_mb])[0] || {})[:name]
+
+    assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2028, 9, 30), [:ca_mb], [:observed])[0] || {})[:name]
+assert_equal "National Day for Truth and Reconciliation", (Holidays.on(Date.civil(2029, 10, 1), [:ca_mb], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2028, 10, 2), [:ca_mb], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2029, 9, 30), [:ca_mb], [:observed])[0] || {})[:name]
 
     assert_nil (Holidays.on(Date.civil(2020, 9, 30), [:ca])[0] || {})[:name]
 
@@ -223,31 +447,191 @@ assert_equal "Remembrance Day", (Holidays.on(Date.civil(2017, 11, 13), [:ca_ab, 
 
     assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 25), [:ca_on])[0] || {})[:name]
 
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2020, 12, 25), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_on])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2020, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+
     assert_nil (Holidays.on(Date.civil(2022, 12, 25), [:ca], [:observed])[0] || {})[:name]
 
-    assert_equal "Christmas Day", (Holidays.on(Date.civil(2010, 12, 24), [:ca_on], [:observed])[0] || {})[:name]
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2010, 12, 27), [:ca_on], [:observed])[0] || {})[:name]
 
     assert_equal "Christmas Day", (Holidays.on(Date.civil(2012, 12, 25), [:ca_on], [:observed])[0] || {})[:name]
 
-    assert_equal "Christmas Day", (Holidays.on(Date.civil(2016, 12, 26), [:ca_on], [:observed])[0] || {})[:name]
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2016, 12, 27), [:ca_on], [:observed])[0] || {})[:name]
 
-    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 24), [:ca_ab, :ca_bc, :ca_mb, :ca_nb, :ca_nl, :ca_nt, :ca_ns, :ca_nu, :ca_pe, :ca_qc, :ca_sk, :ca_yt], [:observed])[0] || {})[:name]
+    assert_nil (Holidays.on(Date.civil(2010, 12, 24), [:ca_on], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2016, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2004, 12, 25), [:ca_on], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2005, 12, 26), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2004, 12, 27), [:ca_on], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2005, 12, 25), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 27), [:ca_nt], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_nt], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 27), [:ca_nu], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_nu], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 12, 25), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2022, 12, 25), [:ca_nt, :ca_nu], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_nb], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_nb], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_nl], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_nl], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_ns], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_ns], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_sk], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_sk], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_yt], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 12, 27), [:ca_nb, :ca_nl, :ca_ns, :ca_sk, :ca_yt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2022, 12, 25), [:ca_nb, :ca_nl, :ca_ns, :ca_sk, :ca_yt], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 27), [:ca_mb], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 27), [:ca_mb], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 12, 25), [:ca_mb], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2022, 12, 25), [:ca_mb], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2022, 12, 26), [:ca_mb], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_ab], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 25), [:ca_ab], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_bc], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 25), [:ca_bc], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_pe], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 25), [:ca_pe], [:observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 25), [:ca_qc], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 25), [:ca_qc], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 12, 27), [:ca_ab, :ca_bc, :ca_pe, :ca_qc], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2022, 12, 26), [:ca_ab, :ca_bc, :ca_pe, :ca_qc], [:observed])[0] || {})[:name]
 
     assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 27), [:ca_on], [:observed])[0] || {})[:name]
+assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 27), [:ca_on], [:observed])[0] || {})[:name]
 
-    assert_equal "Christmas Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_on], [:observed])[0] || {})[:name]
+    assert_nil (Holidays.on(Date.civil(2021, 12, 25), [:ca_on], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2022, 12, 25), [:ca_on], [:observed])[0] || {})[:name]
 
-    assert_equal "Boxing Day", (Holidays.on(Date.civil(2010, 12, 27), [:ca_on], [:observed])[0] || {})[:name]
-assert_equal "Boxing Day", (Holidays.on(Date.civil(2012, 12, 26), [:ca_on], [:observed])[0] || {})[:name]
-assert_equal "Boxing Day", (Holidays.on(Date.civil(2015, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2010, 12, 26), [:ca_on], [:observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2015, 12, 26), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2015, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2021, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 28), [:ca_nt], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 28), [:ca_nu], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2020, 12, 26), [:ca_nt, :ca_nu], [:informal, :observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2021, 12, 26), [:ca_nt, :ca_nu], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 28), [:ca_nu], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 12, 28), [:ca_nt], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2010, 12, 26), [:ca_nu], [:informal, :observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2010, 12, 28), [:ca_nu], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2026, 12, 28), [:ca_nu], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2026, 12, 26), [:ca_nu], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_ab], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 27), [:ca_ab], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_nl], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 27), [:ca_nl], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_mb], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Christmas Day", (Holidays.on(Date.civil(2021, 12, 27), [:ca_mb], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2020, 12, 28), [:ca_ab, :ca_mb, :ca_nl], [:informal, :observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2021, 12, 26), [:ca_ab, :ca_mb, :ca_nl], [:informal, :observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2021, 12, 28), [:ca_ab, :ca_mb, :ca_nl], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2022, 12, 26), [:ca_mb], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_bc], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 26), [:ca_bc], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_nb], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 26), [:ca_nb], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_ns], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 26), [:ca_ns], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_pe], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 26), [:ca_pe], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_qc], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 26), [:ca_qc], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_sk], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 26), [:ca_sk], [:informal, :observed])[0] || {})[:name]
+
+    assert_equal "Boxing Day", (Holidays.on(Date.civil(2020, 12, 26), [:ca_yt], [:informal, :observed])[0] || {})[:name]
+assert_equal "Boxing Day", (Holidays.on(Date.civil(2021, 12, 26), [:ca_yt], [:informal, :observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2020, 12, 28), [:ca_bc, :ca_nb, :ca_ns, :ca_pe, :ca_qc, :ca_sk, :ca_yt], [:informal, :observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2021, 12, 27), [:ca_bc, :ca_nb, :ca_ns, :ca_pe, :ca_qc, :ca_sk, :ca_yt], [:informal, :observed])[0] || {})[:name]
 
     assert_nil (Holidays.on(Date.civil(2015, 6, 21), [:ca_yt])[0] || {})[:name]
 
     assert_nil (Holidays.on(Date.civil(2016, 6, 21), [:ca_yt])[0] || {})[:name]
 
     assert_equal "National Aboriginal Day", (Holidays.on(Date.civil(2017, 6, 21), [:ca_yt])[0] || {})[:name]
+assert_equal "National Aboriginal Day", (Holidays.on(Date.civil(2022, 6, 21), [:ca_yt])[0] || {})[:name]
 
-    assert_equal "National Aboriginal Day", (Holidays.on(Date.civil(2018, 6, 21), [:ca_yt])[0] || {})[:name]
+    assert_equal "National Indigenous Peoples Day", (Holidays.on(Date.civil(2023, 6, 21), [:ca_yt])[0] || {})[:name]
+assert_equal "National Indigenous Peoples Day", (Holidays.on(Date.civil(2027, 6, 21), [:ca_yt])[0] || {})[:name]
+
+    assert_equal "National Aboriginal Day", (Holidays.on(Date.civil(2020, 6, 21), [:ca_nt])[0] || {})[:name]
+assert_equal "National Aboriginal Day", (Holidays.on(Date.civil(2021, 6, 21), [:ca_nt])[0] || {})[:name]
+
+    assert_equal "National Indigenous Peoples Day", (Holidays.on(Date.civil(2022, 6, 21), [:ca_nt])[0] || {})[:name]
+assert_equal "National Indigenous Peoples Day", (Holidays.on(Date.civil(2027, 6, 21), [:ca_nt])[0] || {})[:name]
+
+    assert_equal "National Indigenous Peoples Day", (Holidays.on(Date.civil(2026, 6, 22), [:ca_nt], [:observed])[0] || {})[:name]
+assert_equal "National Indigenous Peoples Day", (Holidays.on(Date.civil(2031, 6, 23), [:ca_nt], [:observed])[0] || {})[:name]
+
+    assert_equal "National Aboriginal Day", (Holidays.on(Date.civil(2014, 6, 23), [:ca_nt], [:observed])[0] || {})[:name]
+assert_equal "National Aboriginal Day", (Holidays.on(Date.civil(2020, 6, 22), [:ca_nt], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2020, 6, 22), [:ca_nt, :ca_yt])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2031, 6, 23), [:ca_nt, :ca_yt])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2014, 6, 21), [:ca_nt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2026, 6, 21), [:ca_nt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2031, 6, 21), [:ca_nt], [:observed])[0] || {})[:name]
+
+    assert_equal "National Indigenous Peoples Day", (Holidays.on(Date.civil(2026, 6, 22), [:ca_yt], [:observed])[0] || {})[:name]
+assert_equal "National Indigenous Peoples Day", (Holidays.on(Date.civil(2031, 6, 21), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_equal "National Aboriginal Day", (Holidays.on(Date.civil(2020, 6, 22), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2020, 6, 21), [:ca_yt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2026, 6, 21), [:ca_yt], [:observed])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2031, 6, 23), [:ca_yt], [:observed])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2026, 1, 2), [:ca_qc])[0] || {})[:name]
+
+    assert_equal "Day after New Year's Day", (Holidays.on(Date.civil(2026, 1, 2), [:ca_qc], [:informal])[0] || {})[:name]
 
     assert_equal "Terry Fox Day", (Holidays.on(Date.civil(2019, 8, 5), [:ca_mb], [:informal])[0] || {})[:name]
 
