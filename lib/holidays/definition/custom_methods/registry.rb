@@ -77,6 +77,7 @@ module Holidays
           "jp_vernal_equinox_day_substitute(year)" => JP.method(:jp_vernal_equinox_day_substitute).to_proc,
           "juneteenth_national_independence_day(region, date)" => US.method(:juneteenth_national_independence_day).to_proc,
           "kr_seollal_eve(year, region)" => KR.method(:kr_seollal_eve).to_proc,
+          "kr_substitute_holiday(year, day, region)" => KR.method(:kr_substitute_holiday).to_proc,
           "lee_jackson_day(year, month)" => US.method(:lee_jackson_day).to_proc,
           "lv_song_and_dance_festival_end_date(year)" => LV.method(:lv_song_and_dance_festival_end_date).to_proc,
           "march_pub_hol_sa(year)" => AU.method(:march_pub_hol_sa).to_proc,
