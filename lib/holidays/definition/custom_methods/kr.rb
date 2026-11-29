@@ -3,7 +3,7 @@ module Holidays
     module CustomMethods
       # kr custom holiday calculations.
       module KR
-        SUBSTITUTE_FUNCTION = "kr_substitute_holiday(year, day, region)".freeze
+        SUBSTITUTE_FUNCTION = "kr_substitute_holiday".freeze
 
         # Holidays that get a substitute (대체공휴일), by name, with the kind
         # of trigger and the first year the substitute applies. A :sunday
@@ -34,6 +34,12 @@ module Holidays
             @substitutes ||= {}
             @substitutes[[year, region]] ||= kr_substitutes_from(formal_holidays(year, region))
             @substitutes[[year, region]][day - 1]
+          end
+
+          # Forgets the remembered substitutes, e.g. after the kr definitions
+          # change.
+          def reset_kr_substitutes
+            @substitutes = nil
           end
 
           # Returns the substitute dates, in date order, for a list of
@@ -81,19 +87,24 @@ module Holidays
           end
 
           def formal_in?(h, year)
-            return false if h[:function] == SUBSTITUTE_FUNCTION
+            return false if h[:function].to_s.split("(").first == SUBSTITUTE_FUNCTION
             return false if [:informal, "informal"].include?(h[:type])
 
             h[:year_ranges].nil? || Holidays::Finder::Rules::YearRange.call(year, h[:year_ranges])
           end
 
           def holiday_date(h, year, month, region)
-            return Date.civil(year, month, h[:mday]) unless h[:function]
+            return fixed_date(h, year, month) unless h[:function]
 
             Holidays::Factory::Definition.function_processor.call(
               { year: year, month: month, day: h[:mday], region: region },
               h[:function], h[:function_arguments], h[:function_modifier],
             )
+          end
+
+          def fixed_date(h, year, month)
+            mday = h[:mday] || Holidays::Factory::DateCalculator.day_of_month_calculator.call(year, month, h[:week], h[:wday])
+            Date.civil(year, month, mday)
           end
         end
       end

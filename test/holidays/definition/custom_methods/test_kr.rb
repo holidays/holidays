@@ -28,11 +28,11 @@ class KRCustomMethodsTests < Test::Unit::TestCase
 
   def setup
     @subject = Holidays::Definition::CustomMethods::KR
-    @subject.instance_variable_set(:@substitutes, nil)
+    @subject.reset_kr_substitutes
   end
 
   def teardown
-    @subject.instance_variable_set(:@substitutes, nil)
+    @subject.reset_kr_substitutes
   end
 
   def test_substitutes_match_python_holidays
@@ -95,13 +95,23 @@ class KRCustomMethodsTests < Test::Unit::TestCase
   def test_ignores_informal_holidays_and_its_own_entries
     by_month = Holidays::KR.holidays_by_month.merge(
       0 => [{:mday => 1, :function => 'kr_substitute_holiday(year, day, region)',
-             :function_arguments => [:year, :day, :region], :name => '대체공휴일', :regions => [:kr]}],
+             :function_arguments => [:year, :day, :region], :name => '대체공휴일', :regions => [:kr]},
+            {:mday => 2, :function => 'kr_substitute_holiday(year, month, day, region)',
+             :function_arguments => [:year, :month, :day, :region], :name => '대체공휴일', :regions => [:kr]}],
       7 => [{:mday => 17, :type => :informal, :name => '제헌절', :regions => [:kr]}],
     )
     Holidays::KR.stubs(:holidays_by_month).returns(by_month)
 
     # 2027-07-17 is a Saturday; informal 제헌절 must not trigger a substitute.
     assert_not_include substitutes_of(2027), '2027-07-19'
+  end
+
+  def test_reads_week_and_wday_entries
+    # A made-up 어린이날 on the first Sunday of May: 2027-05-02.
+    by_month = Holidays::KR.holidays_by_month.merge(5 => [{:week => 1, :wday => 0, :name => '어린이날', :regions => [:kr]}])
+    Holidays::KR.stubs(:holidays_by_month).returns(by_month)
+
+    assert_include substitutes_of(2027), '2027-05-03'
   end
 
   private
