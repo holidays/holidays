@@ -16,7 +16,8 @@ module Holidays
           "어린이날" => [:weekend, 2014],
           "광복절" => [:weekend, 2021], "개천절" => [:weekend, 2021], "한글날" => [:weekend, 2021],
           "3·1절" => [:weekend, 2022],
-          "석가탄신일" => [:weekend, 2023], "크리스마스" => [:weekend, 2023],
+          "석가탄신일" => [:weekend, 2023], "부처님오신날" => [:weekend, 2023],
+          "크리스마스" => [:weekend, 2023],
           "노동절" => [:weekend, 2026], "제헌절" => [:weekend, 2026],
         }.freeze
 

@@ -64,6 +64,11 @@ class KRCustomMethodsTests < Test::Unit::TestCase
     assert_equal [Date.civil(2025, 5, 6)], @subject.kr_substitutes_from(holidays)
   end
 
+  def test_buddhas_birthday_under_its_new_name_gets_a_substitute
+    # 2026-05-24 is a Sunday. Buddha's Birthday is named 부처님오신날 from 2018.
+    assert_equal [Date.civil(2026, 5, 25)], @subject.kr_substitutes_from([[Date.civil(2026, 5, 24), '부처님오신날']])
+  end
+
   def test_saturday_counts_only_for_weekend_holidays
     assert_equal [Date.civil(2027, 5, 3)], @subject.kr_substitutes_from([[Date.civil(2027, 5, 1), '노동절']])
     assert_equal [], @subject.kr_substitutes_from([[Date.civil(2034, 2, 18), '설날']])
