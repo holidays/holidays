@@ -78,7 +78,7 @@ make point-to-defs-master
 
 * Fork this repository
 * Make your changes. Don't forget to run `make test` to execute the test suite!
-* Create a PR pointing back to `master`
+* Create a PR pointing back to `main`
 
 Don't worry about versioning, we'll handle it on our end.
 

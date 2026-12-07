@@ -13,7 +13,7 @@ Gem::Specification.new do |gem|
   gem.description   = %q(A collection of Ruby methods to deal with statutory and other holidays. You deserve a holiday!)
   gem.summary       = %q(A collection of Ruby methods to deal with statutory and other holidays.)
   gem.metadata = {
-    'changelog_uri' => "https://github.com/holidays/holidays/blob/master/CHANGELOG.md",
+    'changelog_uri' => "https://github.com/holidays/holidays/blob/main/CHANGELOG.md",
     'source_code_uri' => 'https://github.com/holidays/holidays',
     'bug_tracker_uri' => 'https://github.com/holidays/holidays/issues'
   }
