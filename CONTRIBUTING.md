@@ -39,11 +39,11 @@ or, if you forgot to do so, run `make update-defs` so that all of the submodule 
 
 ## For definition updates
 
-Our definitions are written in YAML. They are housed in a [separate repository](https://github.com/holidays/definitions) so that they can be used by tools written in other languages. You can find a complete guide to our format in the [definitions SYNTAX guide](https://github.com/holidays/definitions/blob/master/doc/SYNTAX.md).
+Our definitions are written in YAML. They are housed in a [separate repository](https://github.com/holidays/definitions) so that they can be used by tools written in other languages. You can find a complete guide to our format in the [definitions SYNTAX guide](https://github.com/holidays/definitions/blob/main/doc/SYNTAX.md).
 
 In this ruby project we take the YAML definitions and generate final ruby classes that are loaded at runtime for fast calculations.
 
-Once you have a good idea on what you want to change, please see the [CONTRIBUTING guide](https://github.com/holidays/definitions/blob/master/doc/CONTRIBUTING.md) in the `definitions` repository.
+Once you have a good idea on what you want to change, please see the [CONTRIBUTING guide](https://github.com/holidays/definitions/blob/main/doc/CONTRIBUTING.md) in the `definitions` repository.
 
 The idea is that if the validation passes on the other repo then you shouldn't have to worry about generating and testing here. We'll see how that goes!
 
@@ -67,11 +67,11 @@ make clean-defs
 BRANCH=issue-24 USER=ppeble make point-to-defs-branch
 ```
 
-This will pull everything down for the latest commit on that fork/branch. When you are done testing and want to point back at the master definitions:
+This will pull everything down for the latest commit on that fork/branch. When you are done testing and want to point back at the upstream definitions:
 
 ```sh
 make clean-defs
-make point-to-defs-master
+make point-to-defs-main
 ```
 
 ## For non-definition functionality
@@ -95,4 +95,4 @@ We have included a few handy tasks to help you troubleshoot and test:
 * `make update-defs` - runs the appropriate git submodule commands to pull the latest definitions
 * `make clean-defs` - removes the definitions submodule, useful for switching between a fork and the main definitions repository
 * `BRANCH=<branch> USER=<user> make point-to-defs-branch` - updates your definitions submodule to point at a fork/branch
-* `make point-to-defs-master` - updates your definitions submodule to point back at the `holidays/definitions` repo and master branch
+* `make point-to-defs-main` - updates your definitions submodule to point back at the `holidays/definitions` repo and its main branch

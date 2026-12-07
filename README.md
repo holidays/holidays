@@ -4,7 +4,7 @@ Functionality to deal with holidays in Ruby.
 
 Extends Ruby's built-in Date and Time classes and supports custom holiday definition lists.
 
-All holiday definitions are maintained in the [holidays/definitions](https://github.com/holidays/definitions) repository. By default this gem returns statutory (formally government-defined) holidays. Culturally recognized but non-statutory holidays (such as Valentine's Day) are available via the `:informal` option. See the [definitions syntax guide](https://github.com/holidays/definitions/blob/master/doc/SYNTAX.md#formalinformal) for details on how holidays are classified.
+All holiday definitions are maintained in the [holidays/definitions](https://github.com/holidays/definitions) repository. By default this gem returns statutory (formally government-defined) holidays. Culturally recognized but non-statutory holidays (such as Valentine's Day) are available via the `:informal` option. See the [definitions syntax guide](https://github.com/holidays/definitions/blob/main/doc/SYNTAX.md#formalinformal) for details on how holidays are classified.
 
 ## Installation
 
@@ -111,7 +111,7 @@ Holidays.between(from, to, :ca, :us)
 
 #### Check for 'informal' holidays
 
-You can pass the 'informal' flag to include holidays specified as informal in your results. See [here](https://github.com/holidays/definitions/blob/master/doc/SYNTAX.md#formalinformal) for information on what constitutes 'informal' vs 'formal'.
+You can pass the 'informal' flag to include holidays specified as informal in your results. See [here](https://github.com/holidays/definitions/blob/main/doc/SYNTAX.md#formalinformal) for information on what constitutes 'informal' vs 'formal'.
 
 By default this flag is turned off, meaning no informal holidays will be returned.
 
@@ -141,7 +141,7 @@ Holidays.between(from, to, :informal)
 
 #### Check for 'observed' holidays
 
-You can pass the 'observed' flag to include holidays that are observed on different days than they actually occur. See [here](https://github.com/holidays/definitions/blob/master/doc/SYNTAX.md#observed) for further explanation of 'observed'.
+You can pass the 'observed' flag to include holidays that are observed on different days than they actually occur. See [here](https://github.com/holidays/definitions/blob/main/doc/SYNTAX.md#observed) for further explanation of 'observed'.
 
 By default this flag is turned off, meaning no observed logic will be applied.
 
@@ -281,7 +281,7 @@ Holidays.on(Date.new(2013, 6, 1), :my_custom_region)
 => [{:name => 'Company Founding',...}]
 ```
 
-Custom definition files must match the [syntax of the existing definition files](https://github.com/holidays/definitions/blob/master/doc/SYNTAX.md).
+Custom definition files must match the [syntax of the existing definition files](https://github.com/holidays/definitions/blob/main/doc/SYNTAX.md).
 
 Multiple files can be loaded at the same time:
 
