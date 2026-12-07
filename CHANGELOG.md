@@ -1,5 +1,14 @@
 # Ruby Holidays Gem CHANGELOG
 
+## 11.9.0
+
+* Update to [v9.4.0 definitions](https://github.com/holidays/definitions/releases/tag/v9.4.0): new `id` Indonesia region, `kr` 노동절 (Labour Day) and substitute holidays (대체공휴일), `kr` 제헌절 (Constitution Day) history and the 부처님오신날 rename from 2018, `ca` corrections including weekend observance per each province's and territory's statute, and stricter validation of definition fields. [#534](https://github.com/holidays/holidays/pull/534)
+* Add the `kr_substitute_holiday` custom method for Korean substitute holidays, matching python-holidays for 2014-2050. [#532](https://github.com/holidays/holidays/pull/532), [definitions issue-69](https://github.com/holidays/definitions/issues/69)
+* Keep `kr` substitute holidays for Buddha's Birthday under its new name 부처님오신날. [#533](https://github.com/holidays/holidays/pull/533)
+* Escape and validate values written into generated definition source. Generated output is unchanged for all current definitions. [#530](https://github.com/holidays/holidays/pull/530)
+* Rename the default branch to `main`, point the Make targets (`point-to-defs-main`, `reset-defs-to-main`), workflows and docs at it, and check the definitions pin against the definitions default branch. [#535](https://github.com/holidays/holidays/pull/535), [#536](https://github.com/holidays/holidays/pull/536), [#534](https://github.com/holidays/holidays/pull/534)
+* Bump `ruby/setup-ruby` to v1.345.0 so CI runs on ubuntu-26.04 runners. [#531](https://github.com/holidays/holidays/pull/531)
+
 ## 11.8.0
 
 * Update to [v9.3.0 definitions](https://github.com/holidays/definitions/releases/tag/v9.3.0): Juneteenth excluded for the 17 states without a paid state holiday (including `us_hi`, informal there instead), the `au_tas` New Year's Day fix, `tr` Bayram dates pinned for 2031-2035, `cl` Día Nacional de los Pueblos Indígenas, and multi-language region names.
