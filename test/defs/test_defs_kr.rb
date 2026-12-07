@@ -13,6 +13,8 @@ class KrDefinitionTests < Test::Unit::TestCase  # :nodoc:
 
     assert_equal "석가탄신일", (Holidays.on(Date.civil(2016, 5, 14), [:kr], [:informal])[0] || {})[:name]
 
+    assert_equal "부처님오신날", (Holidays.on(Date.civil(2024, 5, 15), [:kr])[0] || {})[:name]
+
     assert_equal "추석", (Holidays.on(Date.civil(2016, 9, 15), [:kr], [:informal])[0] || {})[:name]
 
     assert_equal "3·1절", (Holidays.on(Date.civil(2016, 3, 1), [:kr], [:informal])[0] || {})[:name]
@@ -25,7 +27,11 @@ class KrDefinitionTests < Test::Unit::TestCase  # :nodoc:
 
     assert_equal "제헌절", (Holidays.on(Date.civil(2026, 7, 17), [:kr])[0] || {})[:name]
 
-    assert_nil (Holidays.on(Date.civil(2025, 7, 17), [:kr])[0] || {})[:name]
+    assert_nil (Holidays.on(Date.civil(2008, 7, 17), [:kr])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2025, 7, 17), [:kr])[0] || {})[:name]
+
+    assert_equal "제헌절", (Holidays.on(Date.civil(1990, 7, 17), [:kr])[0] || {})[:name]
+assert_equal "제헌절", (Holidays.on(Date.civil(2007, 7, 17), [:kr])[0] || {})[:name]
 
     assert_equal "노동절", (Holidays.on(Date.civil(2026, 5, 1), [:kr])[0] || {})[:name]
 assert_equal "노동절", (Holidays.on(Date.civil(2027, 5, 1), [:kr])[0] || {})[:name]
