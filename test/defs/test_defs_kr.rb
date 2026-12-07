@@ -13,6 +13,8 @@ class KrDefinitionTests < Test::Unit::TestCase  # :nodoc:
 
     assert_equal "석가탄신일", (Holidays.on(Date.civil(2016, 5, 14), [:kr], [:informal])[0] || {})[:name]
 
+    assert_equal "부처님오신날", (Holidays.on(Date.civil(2024, 5, 15), [:kr])[0] || {})[:name]
+
     assert_equal "추석", (Holidays.on(Date.civil(2016, 9, 15), [:kr], [:informal])[0] || {})[:name]
 
     assert_equal "3·1절", (Holidays.on(Date.civil(2016, 3, 1), [:kr], [:informal])[0] || {})[:name]
@@ -22,6 +24,19 @@ class KrDefinitionTests < Test::Unit::TestCase  # :nodoc:
     assert_equal "현충일", (Holidays.on(Date.civil(2016, 6, 6), [:kr], [:informal])[0] || {})[:name]
 
     assert_equal "제헌절", (Holidays.on(Date.civil(2016, 7, 17), [:kr], [:informal])[0] || {})[:name]
+
+    assert_equal "제헌절", (Holidays.on(Date.civil(2026, 7, 17), [:kr])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2008, 7, 17), [:kr])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2025, 7, 17), [:kr])[0] || {})[:name]
+
+    assert_equal "제헌절", (Holidays.on(Date.civil(1990, 7, 17), [:kr])[0] || {})[:name]
+assert_equal "제헌절", (Holidays.on(Date.civil(2007, 7, 17), [:kr])[0] || {})[:name]
+
+    assert_equal "노동절", (Holidays.on(Date.civil(2026, 5, 1), [:kr])[0] || {})[:name]
+assert_equal "노동절", (Holidays.on(Date.civil(2027, 5, 1), [:kr])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2025, 5, 1), [:kr], [:informal])[0] || {})[:name]
 
     assert_equal "광복절", (Holidays.on(Date.civil(2016, 8, 15), [:kr], [:informal])[0] || {})[:name]
 
@@ -42,6 +57,29 @@ class KrDefinitionTests < Test::Unit::TestCase  # :nodoc:
     assert_equal "설날 연휴", (Holidays.on(Date.civil(2022, 1, 31), [:kr], [:informal])[0] || {})[:name]
 
     assert_equal "설날 연휴", (Holidays.on(Date.civil(2025, 1, 28), [:kr], [:informal])[0] || {})[:name]
+
+    assert_equal "대체공휴일", (Holidays.on(Date.civil(2017, 1, 30), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2017, 10, 6), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2021, 8, 16), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2021, 10, 4), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2021, 10, 11), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2023, 5, 29), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2025, 10, 8), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2027, 5, 3), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2027, 7, 19), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2036, 10, 6), [:kr])[0] || {})[:name]
+assert_equal "대체공휴일", (Holidays.on(Date.civil(2036, 10, 7), [:kr])[0] || {})[:name]
+
+    assert_equal "대체공휴일", (Holidays.on(Date.civil(2025, 5, 6), [:kr])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2021, 2, 15), [:kr])[0] || {})[:name]
+assert_nil (Holidays.on(Date.civil(2019, 9, 16), [:kr])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2014, 5, 7), [:kr])[0] || {})[:name]
+
+    assert_nil (Holidays.on(Date.civil(2020, 10, 5), [:kr])[0] || {})[:name]
+
+    assert_equal "추석", (Holidays.on(Date.civil(2017, 10, 4), [:kr])[0] || {})[:name]
 
   end
 end

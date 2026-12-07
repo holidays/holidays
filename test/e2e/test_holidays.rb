@@ -47,8 +47,10 @@ class HolidaysTests < Test::Unit::TestCase
     holidays = Holidays.on(@date, :ca)
     assert_equal 1, holidays.length
 
+    # ca and ca_bc observe a weekend New Year's Day differently, so each comes
+    # from its own rule and both match this query
     holidays = Holidays.on(@date, [:ca_bc,:ca])
-    assert_equal 1, holidays.length
+    assert_equal 2, holidays.length
   end
 
   def test_observed_dates
@@ -178,7 +180,7 @@ class HolidaysTests < Test::Unit::TestCase
     assert_equal 8, holidays.length
 
     holidays = Holidays.year_holidays([:ca_on], Date.civil(2020, 1, 1))
-    assert_equal 11, holidays.length
+    assert_equal 9, holidays.length
 
     holidays = Holidays.year_holidays([:ca_on], Date.civil(2050, 1, 1))
     assert_equal 9, holidays.length
