@@ -51,7 +51,7 @@ jobs:
           if [ "$FAILED" = "true" ]; then
             echo ""
             echo "The definitions submodule on main must point at ${EXPECTED_URL} and pin a commit that is on its default branch."
-            echo "See CONTRIBUTING.md: use 'make point-to-defs-master' locally, and never merge a fork or branch pointer."
+            echo "See CONTRIBUTING.md: use 'make point-to-defs-main' locally, and never merge a fork or branch pointer."
             exit 1
           fi
 

@@ -36,16 +36,16 @@ push:
 update-defs: definitions/
 	git submodule update --init --remote --recursive
 
-definitions: point-to-defs-master
+definitions: point-to-defs-main
 
 point-to-defs-branch:
 	git submodule add -b $(BRANCH) https://github.com/$(USER)/definitions.git ./definitions/
 
-point-to-defs-master:
+point-to-defs-main:
 	git submodule add https://github.com/holidays/definitions definitions/
 
-reset-defs-to-master:
-	git -C definitions checkout $$(git ls-tree origin/master -- definitions | awk '{print $$3}')
+reset-defs-to-main:
+	git -C definitions checkout $$(git ls-tree origin/main -- definitions | awk '{print $$3}')
 
 clean-defs:
 	git rm -f definitions
@@ -57,4 +57,4 @@ clean:
 	rm -rf reports
 	rm -rf coverage
 
-.PHONY: setup test test-smoke test-contract test-integration test-e2e generate console build push update-defs test-region reset-defs-to-master clean-defs point-to-defs-master point-to-defs-branch clean definitions
+.PHONY: setup test test-smoke test-contract test-integration test-e2e generate console build push update-defs test-region reset-defs-to-main clean-defs point-to-defs-main point-to-defs-branch clean definitions
