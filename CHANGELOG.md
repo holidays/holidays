@@ -1,5 +1,10 @@
 # Ruby Holidays Gem CHANGELOG
 
+## 11.9.1
+
+* Fix `load_custom` dropping regions from rules that differ only in their regions, which lost `ca_ab` Boxing Day and `ca_nu` National Day for Truth and Reconciliation when definitions were loaded at runtime. Generated definitions were unaffected. [#540](https://github.com/holidays/holidays/pull/540)
+* Fix wildcard regions such as `:ca_` returning holidays from other countries that share a definition file, such as `:us`. [#525](https://github.com/holidays/holidays/pull/525)
+
 ## 11.9.0
 
 * Update to [v9.4.0 definitions](https://github.com/holidays/definitions/releases/tag/v9.4.0): new `id` Indonesia region, `kr` 노동절 (Labour Day) and substitute holidays (대체공휴일), `kr` 제헌절 (Constitution Day) history and the 부처님오신날 rename from 2018, `ca` corrections including weekend observance per each province's and territory's statute, and stricter validation of definition fields. [#534](https://github.com/holidays/holidays/pull/534)
