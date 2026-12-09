@@ -131,8 +131,19 @@ class GeneratorTests < Test::Unit::TestCase
     assert_equal 2, rules_by_month[6].length
     assert_equal [:custom_excl_merge], rules_by_month[6][0][:regions].flatten
     assert_equal [:custom_excl_merge_hi], rules_by_month[6][0][:excluded_regions]
-    assert_equal [:custom_excl_other, :custom_excl_third], rules_by_month[6][1][:regions].flatten
+    assert_equal [:custom_excl_other, :custom_excl_third], rules_by_month[6][1][:regions]
     assert_nil rules_by_month[6][1][:excluded_regions]
+  end
+
+  def test_parse_definition_files_merges_identical_rules_into_one_flat_region_list
+    files = ['test/data/test_merged_regions_defs.yaml']
+    @custom_method_parser.expects(:call).with(nil).returns({})
+    @test_parser.expects(:call).with(nil).returns([])
+
+    rules_by_month = @generator.parse_definition_files(files)[1]
+
+    assert_equal 1, rules_by_month[12].length
+    assert_equal [:custom_merge_a, :custom_merge_b, :custom_merge_c], rules_by_month[12][0][:regions]
   end
 
   def test_parse_definition_files_raises_error_if_excluded_region_is_not_a_descendant
