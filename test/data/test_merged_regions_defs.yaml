@@ -1,0 +1,11 @@
+months:
+  12:
+  - name: Merged Day
+    regions: [custom_merge_a, custom_merge_b]
+    mday: 26
+  - name: Merged Day
+    regions: [custom_merge_c]
+    mday: 26
+  - name: Merged Day
+    regions: [custom_merge_a]
+    mday: 26
