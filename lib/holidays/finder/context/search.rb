@@ -25,13 +25,28 @@ module Holidays
             end
           end
 
-          holidays.sort_by.with_index do |h, i|
+          merge_same_holidays(holidays).sort_by.with_index do |h, i|
             direct = h[:regions].any? { |r| regions.include?(r) } ? 0 : 1
             [direct, i]
           end
         end
 
         private
+
+        # A holiday split across several rules (e.g. one rule per group of
+        # sub-regions) is still one holiday, so results with the same name and
+        # the same final date become one entry whose regions are the union, in
+        # first-seen order.
+        def merge_same_holidays(holidays)
+          holidays.each_with_object({}) do |h, merged|
+            key = [h[:name], h[:date]]
+            if merged.key?(key)
+              merged[key][:regions] |= h[:regions]
+            else
+              merged[key] = h
+            end
+          end.values
+        end
 
         def validate!(dates_driver)
           #FIXME This should give some kind of error message that indicates the
