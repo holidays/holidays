@@ -1,0 +1,27 @@
+name: Parity
+
+# Runs holidays/parity against this pull request, so a change cannot merge
+# while go-holidays, the holidays gem and python-holidays disagree. The
+# comparison itself lives in holidays/parity (library-pr.yml): it tests this
+# pull request's head commit against the other two libraries' main branches.
+# "parity / Parity (blocking): Go, Ruby and Python must agree" is a required
+# status check on main.
+on:
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+# A newer push to a pull request supersedes its older runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  parity:
+    uses: holidays/parity/.github/workflows/library-pr.yml@main
+    with:
+      library: ruby
+      repository: ${{ github.event.pull_request.head.repo.full_name }}
+      sha: ${{ github.event.pull_request.head.sha }}
