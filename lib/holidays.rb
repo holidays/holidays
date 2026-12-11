@@ -100,6 +100,8 @@ module Holidays
     def load_custom(*files)
       regions, rules_by_month, custom_methods, _, _ = Factory::Definition.file_parser.parse_definition_files(files)
 
+      load_built_in_parents(regions)
+
       # Capture source code before converting entities to Procs so the merger
       # can detect genuine conflicts (same name, different logic).
       method_sources = custom_methods.each_with_object({}) do |(key, entity), h|
@@ -129,6 +131,17 @@ module Holidays
     end
 
     private
+
+    # Custom files may add rules to built-in regions (e.g. :gb). Merging them
+    # marks the region as loaded, so the generated definitions must be loaded
+    # first or they would never be.
+    def load_built_in_parents(regions)
+      regions_repo = Factory::Definition.regions_repository
+
+      regions.filter_map { |r| regions_repo.parent_region_lookup(r) }.uniq.each do |parent|
+        Factory::Definition.loader.call(parent) unless regions_repo.loaded?(parent)
+      end
+    end
 
     def get_date(date)
       if date.respond_to?(:to_date)
