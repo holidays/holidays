@@ -1,0 +1,12 @@
+months:
+  12:
+  - name: Zzz Custom GB Day
+    regions: [gb]
+    mday: 27
+
+tests:
+  - given:
+      date: "2019-12-27"
+      regions: ["gb"]
+    expect:
+      name: "Zzz Custom GB Day"
