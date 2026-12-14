@@ -386,4 +386,68 @@ class FinderSearchTests < Test::Unit::TestCase
       @subject.call({ 2100 => [0, 12], 2101 => [0, 1, 2] }, @regions, @options)
     end
   end
+
+  # A holiday split across several rules (e.g. one per group of sub-regions)
+  # is one holiday, so rules that land on the same date under the same name
+  # merge into one entry whose regions are the union, in first-seen order.
+  def test_same_name_same_date_from_several_rules_merges_into_one_entry
+    @holidays_by_month_repo.stubs(:all).returns(
+      1 => [
+        { mday: 1, name: "New Year", regions: [:ca] },
+        { mday: 1, name: "Other", regions: [:ca] },
+        { mday: 1, name: "New Year", regions: [:ca_bc, :ca] },
+        { mday: 1, name: "New Year", regions: [:ca_qc] },
+      ],
+    )
+    @in_region_rule.stubs(:call).returns(true)
+
+    assert_equal(
+      [
+        { date: Date.civil(2015, 1, 1), name: "New Year", regions: [:ca, :ca_bc, :ca_qc] },
+        { date: Date.civil(2015, 1, 1), name: "Other", regions: [:ca] },
+      ],
+      @subject.call(@dates_driver, [:ca_], @options),
+    )
+  end
+
+  def test_same_name_on_different_dates_stays_separate
+    @holidays_by_month_repo.stubs(:all).returns(
+      1 => [
+        { mday: 1, name: "Holiday", regions: [:ca] },
+        { mday: 2, name: "Holiday", regions: [:ca_bc] },
+      ],
+    )
+    @in_region_rule.stubs(:call).returns(true)
+
+    assert_equal(
+      [
+        { date: Date.civil(2015, 1, 1), name: "Holiday", regions: [:ca] },
+        { date: Date.civil(2015, 1, 2), name: "Holiday", regions: [:ca_bc] },
+      ],
+      @subject.call(@dates_driver, [:ca_], @options),
+    )
+  end
+
+  # Merging compares the final date, after observed handling: rules that share
+  # a calendar date but observe it on different days stay separate.
+  def test_merge_uses_the_observed_date
+    @holidays_by_month_repo.stubs(:all).returns(
+      1 => [
+        { mday: 1, name: "Holiday", regions: [:ca], observed: "to-monday" },
+        { mday: 1, name: "Holiday", regions: [:ca_bc], observed: "to-tuesday" },
+        { mday: 1, name: "Holiday", regions: [:ca_qc], observed: "to-monday" },
+      ],
+    )
+    @in_region_rule.stubs(:call).returns(true)
+    @custom_method_processor.stubs(:call).with(anything, "to-monday", [:date]).returns(Date.civil(2015, 1, 5))
+    @custom_method_processor.stubs(:call).with(anything, "to-tuesday", [:date]).returns(Date.civil(2015, 1, 6))
+
+    assert_equal(
+      [
+        { date: Date.civil(2015, 1, 5), name: "Holiday", regions: [:ca, :ca_qc] },
+        { date: Date.civil(2015, 1, 6), name: "Holiday", regions: [:ca_bc] },
+      ],
+      @subject.call(@dates_driver, [:ca_], [:observed]),
+    )
+  end
 end

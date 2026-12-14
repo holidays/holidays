@@ -48,9 +48,10 @@ class HolidaysTests < Test::Unit::TestCase
     assert_equal 1, holidays.length
 
     # ca and ca_bc observe a weekend New Year's Day differently, so each comes
-    # from its own rule and both match this query
+    # from its own rule, but both land on this date and merge into one entry
     holidays = Holidays.on(@date, [:ca_bc,:ca])
-    assert_equal 2, holidays.length
+    assert_equal 1, holidays.length
+    assert_empty [:ca, :ca_bc] - holidays.first[:regions]
   end
 
   def test_observed_dates
