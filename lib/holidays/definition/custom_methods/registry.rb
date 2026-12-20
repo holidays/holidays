@@ -8,6 +8,7 @@ require 'holidays/definition/custom_methods/co'
 require 'holidays/definition/custom_methods/de'
 require 'holidays/definition/custom_methods/fedex'
 require 'holidays/definition/custom_methods/fi'
+require 'holidays/definition/custom_methods/hebrew'
 require 'holidays/definition/custom_methods/ie'
 require 'holidays/definition/custom_methods/is'
 require 'holidays/definition/custom_methods/jp'
@@ -56,6 +57,7 @@ module Holidays
           "fi_juhannuspaiva(year)" => FI.method(:fi_juhannuspaiva).to_proc,
           "fi_pyhainpaiva(year)" => FI.method(:fi_pyhainpaiva).to_proc,
           "georgia_state_holiday(year, month)" => US.method(:georgia_state_holiday).to_proc,
+          "hanukkah(year)" => HEBREW.method(:hanukkah).to_proc,
           "hari_raya_haji(year)" => MY.method(:hari_raya_haji).to_proc,
           "hari_raya_puasa(year)" => MY.method(:hari_raya_puasa).to_proc,
           "hobart_show_day(year)" => AU.method(:hobart_show_day).to_proc,
@@ -86,6 +88,7 @@ module Holidays
           "next_week(date)" => NZ.method(:next_week).to_proc,
           "nz_canterbury_anniversary(year)" => NZ.method(:nz_canterbury_anniversary).to_proc,
           "other_churches_day_cl(year)" => CL.method(:other_churches_day_cl).to_proc,
+          "passover(year)" => HEBREW.method(:passover).to_proc,
           "ph_heroes_day(year)" => PH.method(:ph_heroes_day).to_proc,
           "previous_friday(date)" => NZ.method(:previous_friday).to_proc,
           "qld_brisbane_ekka_holiday(year)" => AU.method(:qld_brisbane_ekka_holiday).to_proc,
@@ -96,7 +99,7 @@ module Holidays
           "qld_queens_birthday_june(year)" => AU.method(:qld_queens_birthday_june).to_proc,
           "ramadan_feast(year)" => TR.method(:ramadan_feast).to_proc,
           "ramadan_feast_second_in_year(year)" => TR.method(:ramadan_feast_second_in_year).to_proc,
-          "rosh_hashanah(year)" => US.method(:rosh_hashanah).to_proc,
+          "rosh_hashanah(year)" => HEBREW.method(:rosh_hashanah).to_proc,
           "sacrifice_feast(year)" => TR.method(:sacrifice_feast).to_proc,
           "se_alla_helgons_dag(year)" => SE.method(:se_alla_helgons_dag).to_proc,
           "se_midsommardagen(year)" => SE.method(:se_midsommardagen).to_proc,
@@ -105,7 +108,8 @@ module Holidays
           "to_nearest_monday(date)" => AR.method(:to_nearest_monday).to_proc,
           "to_nearest_monday_after(date)" => AU.method(:to_nearest_monday_after).to_proc,
           "us_inauguration_day(year)" => US.method(:us_inauguration_day).to_proc,
-          "yom_kippur(year)" => US.method(:yom_kippur).to_proc,
+          "yom_haatzmaut(year)" => HEBREW.method(:yom_haatzmaut).to_proc,
+          "yom_kippur(year)" => HEBREW.method(:yom_kippur).to_proc,
         }
       end
     end
