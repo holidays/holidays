@@ -39,6 +39,21 @@ class FinderRulesInRegionTests < Test::Unit::TestCase
   def test_returns_true_if_request_includes_nonmatching_but_also_any
     assert_equal(true, @subject.call([:other_sub, :other, :any], @available))
   end
+
+  def test_repeated_calls_give_the_same_answer
+    3.times do
+      assert_equal(true, @subject.call([:test_sub_sub], @available))
+      assert_equal(false, @subject.call([:other_sub], @available))
+    end
+  end
+
+  def test_lineage_is_built_once_per_region
+    first = @subject.send(:lineage, :test_sub_sub)
+
+    assert_equal([:test, :test_sub, :test_sub_sub], first)
+    assert(first.frozen?)
+    assert_same(first, @subject.send(:lineage, :test_sub_sub))
+  end
 end
 
 class FinderRulesInRegionExcludedTests < Test::Unit::TestCase
