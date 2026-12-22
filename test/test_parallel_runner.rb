@@ -1,10 +1,9 @@
 require File.expand_path(File.dirname(__FILE__)) + '/test_helper'
-require 'rbconfig'
 require 'stringio'
 require 'parallel_runner'
 
 class ParallelRunnerTest < Test::Unit::TestCase
-  PASSING = "puts '3 tests, 5 assertions, 0 failures, 0 errors'"
+  PASSING = "echo '3 tests, 5 assertions, 0 failures, 0 errors'"
 
   def test_every_test_file_is_in_exactly_one_file_group
     files = ParallelRunner.file_groups(Dir['test/**/test_*.rb']).flatten
@@ -35,19 +34,19 @@ class ParallelRunnerTest < Test::Unit::TestCase
   end
 
   def test_fails_and_shows_output_when_one_process_fails
-    success, output = run_scripts(PASSING, "#{PASSING}; puts 'broken thing'; exit 1")
+    success, output = run_scripts(PASSING, "#{PASSING}; echo 'broken thing'; exit 1")
 
     assert !success
     assert_match(/broken thing/, output)
   end
 
   def test_fails_when_a_process_reports_no_tests
-    assert !run_scripts(PASSING, "puts 'nothing ran'").first
-    assert !run_scripts(PASSING, "puts '0 tests, 0 assertions'").first
+    assert !run_scripts(PASSING, "echo 'nothing ran'").first
+    assert !run_scripts(PASSING, "echo '0 tests, 0 assertions'").first
   end
 
   def test_shows_output_that_is_not_valid_utf8
-    success, output = run_scripts("#{PASSING}; $stdout.binmode.write(233.chr, 'broken thing'); exit 1")
+    success, output = run_scripts("#{PASSING}; printf '\\351broken thing'; exit 1")
 
     assert !success
     assert_match(/broken thing/, output)
@@ -65,7 +64,7 @@ class ParallelRunnerTest < Test::Unit::TestCase
 
   def run_scripts(*scripts)
     commands = scripts.each_with_index.to_h do |script, i|
-      ["group#{i}", [RbConfig.ruby, '--disable-gems', '-e', script]]
+      ["group#{i}", ['sh', '-c', script]]
     end
     out = StringIO.new
 
