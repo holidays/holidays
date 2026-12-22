@@ -46,6 +46,13 @@ class ParallelRunnerTest < Test::Unit::TestCase
     assert !run_scripts(PASSING, "puts '0 tests, 0 assertions'").first
   end
 
+  def test_shows_output_that_is_not_valid_utf8
+    success, output = run_scripts("#{PASSING}; $stdout.binmode.write(233.chr, 'broken thing'); exit 1")
+
+    assert !success
+    assert_match(/broken thing/, output)
+  end
+
   private
 
   # Applies a test-unit name filter the way test-unit does.

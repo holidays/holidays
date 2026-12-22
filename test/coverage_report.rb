@@ -27,6 +27,9 @@ if ENV['TEST_GROUP']
   SimpleCov.coverage_dir "reports/parallel/#{ENV['TEST_GROUP']}"
   SimpleCov.minimum_coverage 0
   SimpleCov.formatter SimpleCov::Formatter::SimpleFormatter
+elsif ENV['MERGE_COVERAGE']
+  # Kept apart so a later single-process run does not add this result to its own.
+  SimpleCov.coverage_dir 'reports/merged'
 else
   SimpleCov.coverage_dir 'reports/coverage'
 end

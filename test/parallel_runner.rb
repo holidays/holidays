@@ -72,6 +72,7 @@ class ParallelRunner
     threads = @commands.map do |name, command|
       Thread.new do
         output, status = Open3.capture2e({ 'TEST_GROUP' => name }, *command)
+        output = output.scrub
         [name, output, status.success? && counts(output).first > 0]
       end
     end
