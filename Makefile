@@ -9,6 +9,10 @@ test:
 	rm -rf reports
 	bundle exec rake test:parallel
 
+test-single:
+	rm -rf reports
+	bundle exec rake test
+
 test-smoke:
 	bundle exec rake test:smoke
 
@@ -57,4 +61,4 @@ clean:
 	rm -rf reports
 	rm -rf coverage
 
-.PHONY: setup test test-smoke test-contract test-integration test-e2e generate console build push update-defs test-region reset-defs-to-main clean-defs point-to-defs-main point-to-defs-branch clean definitions
+.PHONY: setup test test-single test-smoke test-contract test-integration test-e2e generate console build push update-defs test-region reset-defs-to-main clean-defs point-to-defs-main point-to-defs-branch clean definitions
