@@ -15,6 +15,22 @@ Rake::TestTask.new(:test) do |t|
   t.test_files = FileList['test/**/test_*.rb']
 end
 
+desc 'Run the whole suite in several processes and merge their coverage'
+task 'test:parallel' do
+  # Every extra process pays JRuby's slow startup again, so it uses just one.
+  if RUBY_PLATFORM == 'java'
+    Rake::Task[:test].invoke
+    next
+  end
+
+  require_relative 'test/parallel_runner'
+
+  FileUtils.rm_rf('reports/parallel')
+  abort 'Tests failed' unless ParallelRunner.new(ParallelRunner.suite_commands).call
+
+  sh({ 'MERGE_COVERAGE' => '1' }, RbConfig.ruby, 'test/coverage_report.rb', verbose: false)
+end
+
 task 'test:smoke' do
   ENV['SMOKE_TEST'] = '1'
 end

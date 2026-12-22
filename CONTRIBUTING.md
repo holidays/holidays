@@ -88,7 +88,8 @@ Don't worry about versioning, we'll handle it on our end.
 
 We have included a few handy tasks to help you troubleshoot and test:
 
-* `make test` - runs the entire suite
+* `make test` - runs the entire suite in parallel processes
+* `make test-serial` - runs the entire suite serially, in one process
 * `bundle exec ruby <test-file-to-run>` - runs just the tests in the specified file
 * `REGION=<region> make test-region` - runs the tests for just that region
 * `make console` - launches an IRB session with the 'holidays' gem loaded for quick testing
