@@ -7,7 +7,7 @@ generate:
 
 test:
 	rm -rf reports
-	bundle exec rake test
+	bundle exec rake test:parallel
 
 test-smoke:
 	bundle exec rake test:smoke

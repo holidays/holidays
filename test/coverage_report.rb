@@ -20,5 +20,19 @@ SimpleCov.add_filter [
   'lib/holidays/date_calculator/lunar_date.rb',
 ]
 
-SimpleCov.coverage_dir 'reports/coverage'
-SimpleCov.start
+# One process of a parallel run covers only part of the code, so it keeps its
+# result in its own folder and the minimum is checked on the merged report.
+if ENV['TEST_GROUP']
+  SimpleCov.command_name ENV['TEST_GROUP']
+  SimpleCov.coverage_dir "reports/parallel/#{ENV['TEST_GROUP']}"
+  SimpleCov.minimum_coverage 0
+  SimpleCov.formatter SimpleCov::Formatter::SimpleFormatter
+else
+  SimpleCov.coverage_dir 'reports/coverage'
+end
+
+if ENV['MERGE_COVERAGE']
+  SimpleCov.collate Dir['reports/parallel/*/.resultset.json']
+else
+  SimpleCov.start
+end
